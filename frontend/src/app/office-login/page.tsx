@@ -1,12 +1,11 @@
 'use client';
 
 import React, { useState, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Lock, ArrowRight, ShieldCheck, Loader2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 function OfficeLoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get('next') || '/';
 
@@ -32,8 +31,7 @@ function OfficeLoginForm() {
         setLoading(false);
         return;
       }
-      router.replace(nextPath.startsWith('/') ? nextPath : '/');
-      router.refresh();
+      window.location.href = nextPath.startsWith('/') ? nextPath : '/';
     } catch {
       setError('Gagal terhubung ke server. Coba lagi.');
       setLoading(false);
