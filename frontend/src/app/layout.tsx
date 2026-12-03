@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { Space_Grotesk, DM_Sans, IBM_Plex_Mono } from 'next/font/google';
 import '@/styles/globals.css';
 import { MotionProviders } from '@/components/providers/MotionProviders';
+import { PwaRegistrar } from '@/components/providers/PwaRegistrar';
 import { AppProvider } from '@/context/AppContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -128,6 +129,7 @@ export default function RootLayout({
             </div>
             <ProPaywallModal />
             <AuthModal />
+            <PwaRegistrar />
           </AppProvider>
         </MotionProviders>
       </body>
