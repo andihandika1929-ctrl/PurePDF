@@ -32,12 +32,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const isHttps =
+      req.nextUrl.protocol === 'https:' ||
+      req.headers.get('x-forwarded-proto') === 'https';
+
     const token = signPinToken(officePin);
     const res = NextResponse.json({ ok: true });
     res.cookies.set('purepdf_office_token', token, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       path: '/',
       maxAge: 60 * 60 * 24 * 30, // 30 days
     });
