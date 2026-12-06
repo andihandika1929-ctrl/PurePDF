@@ -36,3 +36,6 @@ tmp/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local offline Node.js MSI installers (do not push binaries to git)
+installer/

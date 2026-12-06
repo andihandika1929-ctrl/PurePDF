@@ -1,0 +1,99 @@
+========================================================================
+  TUTORIAL INSTALASI PUREPDF INTRANET KANTOR (100% OFFLINE)
+  Target Server PC : 29.1.73.237
+  Alamat Akses     : http://29.1.73.237:3000
+  PIN Akses Kantor : 0418
+========================================================================
+
+A. YANG WAJIB DI-COPY KE FLASHDISK
+------------------------------------------------------------------------
+Copy 4 item ini dari folder D:\PurePDF ke flashdisk, lalu salin ke
+PC kantor (29.1.73.237) ke dalam satu folder, misalnya C:\PurePDF\ :
+
+  1. Folder  frontend\                 (WAJIB ikutkan .next dan node_modules)
+  2. Folder  installer\                (berisi installer Node.js .msi)
+  3. File    BUKA_FIREWALL_PORT_3000.bat
+  4. File    START_KANTOR_INTRANET.bat
+  5. File    TUTORIAL_INSTALL_KANTOR.txt (file panduan ini)
+
+Struktur akhir di PC kantor (29.1.73.237):
+  C:\PurePDF\
+    ├── frontend\
+    │     ├── .next\
+    │     ├── node_modules\
+    │     └── ...
+    ├── installer\
+    │     └── node-v20.20.2-x64.msi
+    ├── BUKA_FIREWALL_PORT_3000.bat
+    ├── START_KANTOR_INTRANET.bat
+    └── TUTORIAL_INSTALL_KANTOR.txt
+
+
+B. LANGKAH INSTALASI DI PC SERVER KANTOR (29.1.73.237) — CUKUP 1x SAJA
+------------------------------------------------------------------------
+Langkah 1: Install Node.js (Offline)
+  1. Buka folder C:\PurePDF\installer\
+  2. Double-click file "node-v20.20.2-x64.msi"
+  3. Klik Next -> Centang "I accept..." -> Next terus sampai Install -> Finish.
+  4. (Tidak perlu internet sama sekali.)
+
+Langkah 2: Buka Port 3000 di Windows Firewall
+  1. Di folder C:\PurePDF\, KLIK KANAN file:
+       BUKA_FIREWALL_PORT_3000.bat
+  2. Pilih "Run as administrator" -> Klik Yes.
+  3. Pastikan muncul tulisan "[BERHASIL] Port 3000 sudah dibuka!".
+
+Langkah 3: Jalankan Server PurePDF Intranet
+  1. Double-click file:
+       START_KANTOR_INTRANET.bat
+  2. Tunggu sampai muncul tulisan:
+       Ready in ... ms
+  3. Jangan tutup jendela hitam tersebut selama PurePDF dipakai
+     (boleh di-minimize ke taskbar).
+
+
+C. CARA AKSES DARI PC LAIN DI JARINGAN KANTOR
+------------------------------------------------------------------------
+  1. Buka Chrome atau Microsoft Edge di PC karyawan mana saja.
+  2. Ketik di address bar:
+       http://29.1.73.237:3000
+  3. Masukkan PIN Akses Kantor:
+       0418
+     (Otomatis diingat di browser selama 30 hari.)
+  4. Selesai! Seluruh 28 tools PDF lokal siap dipakai:
+     - 100% OFFLINE (tidak butuh internet)
+     - Tanpa iklan & tanpa timer tunggu
+     - Zero-Storage (file PDF diproses di memori browser masing-masing PC)
+
+
+D. (OPSIONAL) BIAR OTOMATIS JALAN SAAT PC 29.1.73.237 DINYALAKAN
+------------------------------------------------------------------------
+  1. Klik kanan START_KANTOR_INTRANET.bat -> Create shortcut.
+  2. Tekan tombol Windows + R -> ketik:
+       shell:startup
+     lalu tekan Enter.
+  3. Pindahkan shortcut tadi ke dalam folder Startup yang terbuka.
+  Sekarang setiap PC 29.1.73.237 menyala, PurePDF otomatis aktif!
+
+
+E. CARA GANTI PIN KANTOR
+------------------------------------------------------------------------
+  1. Tutup jendela hitam PurePDF yang sedang jalan.
+  2. Klik kanan START_KANTOR_INTRANET.bat -> Edit (Notepad).
+  3. Ubah baris:
+       set OFFICE_ACCESS_PIN=0418
+     menjadi PIN baru yang diinginkan, lalu Save (Ctrl+S).
+  4. Jalankan ulang START_KANTOR_INTRANET.bat.
+
+
+F. TROUBLESHOOTING SINGKAT
+------------------------------------------------------------------------
+  - "This site can't be reached" dari PC lain:
+    -> Pastikan jendela START_KANTOR_INTRANET.bat masih terbuka di 29.1.73.237.
+    -> Pastikan sudah menjalankan BUKA_FIREWALL_PORT_3000.bat (Run as admin).
+    -> Cek IP PC server dengan buka CMD -> ketik "ipconfig" (pastikan masih 29.1.73.237).
+
+  - "npx is not recognized":
+    -> Tutup jendela CMD, lalu jalankan ulang setelah selesai install Node.js
+       (atau restart PC 1x agar PATH Node.js terbaca).
+========================================================================
